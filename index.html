@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoLens Dashboards</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --card:#f6f8fa; --line:#d1d9e0; --accent:#1a7f37; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --card:#151b23; --line:#3d444d; --accent:#3fb950; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px; }
+  h1 { font-size:1.6rem; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 32px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:var(--card);
+           border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+  a.card:hover { border-color:var(--accent); }
+  .card h2 { font-size:1.15rem; margin:0 0 6px; color:var(--accent); }
+  .card p { margin:0; color:var(--muted); }
+  .note { font-size:.9rem; color:var(--muted); margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>EcoLens</h1>
+  <p class="sub">Ecosystem analog retrieval and forest-loss risk forecasting using geospatial foundation models: interactive dashboards.</p>
+
+  <a class="card" href="retrieval_dashboard.html">
+    <h2>Retrieval and forest-loss risk dashboard</h2>
+    <p>Select a query location, embedding backbone and similarity measure; compare retrieved analogs on independent ecological attributes; view calibrated forest-loss risk across the 50 forest regions.</p>
+  </a>
+
+  <a class="card" href="embedding_dashboard.html">
+    <h2>Embedding explorer</h2>
+    <p>PCA and t-SNE projections of the sub-crop embeddings for each backbone, coloured by ecosystem category.</p>
+  </a>
+
+  <p class="note">Each dashboard is a single self-contained file (about 50–60 MB) and may take a little time to load.</p>
+</main>
+</body>
+</html>
