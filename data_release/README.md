@@ -42,8 +42,8 @@ ids, X = d["ids"], d["embeddings"]   # X.shape == (1260, 1024)
 ### `risk_predictions_2021.csv` — cell-level forest-loss risk
 
 Calibrated probability that any tree-cover pixel in a 1 km cell is lost within two years of
-the 2021 observation year, for the cells shown in the dashboard risk view (48 regions,
-24,995 cells). Columns: `region_id`, `region_name`, `cell_lat`, `cell_lon` (cell centre,
+the 2021 observation year, for the cells shown in the dashboard risk view (50 regions,
+26,154 cells). Columns: `region_id`, `region_name`, `cell_lat`, `cell_lon` (cell centre,
 decimal degrees) and `risk_2yr_calibrated`. The value is a probability of a loss event, not
 the share of canopy expected to be lost. These are in-sample predictions for regions the
 model was trained on, provided for illustration; out-of-sample performance is reported in
