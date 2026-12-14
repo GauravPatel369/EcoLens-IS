@@ -66,6 +66,9 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .conf-table{width:100%;border-collapse:collapse;font-size:.75rem;margin-top:10px}
 .conf-table th,.conf-table td{padding:6px 8px;text-align:center;border:1px solid var(--border)}
 .conf-table th{background:rgba(255,255,255,.04);color:var(--t2);font-weight:600}
+.dark-tiles{filter:invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);}
+.leaflet-container .leaflet-control-attribution{background:rgba(0,0,0,.55);color:#aaa;font-size:10px;}
+.leaflet-container .leaflet-control-attribution a{color:#ccc;}
 </style>
 </head>
 <body>
@@ -204,9 +207,9 @@ let mapLinesLayer=null;
 
 function initMap() {
   if(map)return;
-  map=L.map('leaflet-map',{zoomControl:true,attributionControl:false}).setView([20,0],2);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-    maxZoom:19
+  map=L.map('leaflet-map',{zoomControl:true,attributionControl:true}).setView([20,0],2);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,className:'dark-tiles',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   markersLayer=L.layerGroup().addTo(map);
   mapLinesLayer=L.layerGroup().addTo(map);
@@ -612,9 +615,9 @@ function renderRiskMap(qid){
     ' squares</b> to see some tree-cover loss within '+m.horizon_years+' years.';
 
   if(!riskMapInst){
-    riskMapInst=L.map('riskmap',{zoomControl:true,attributionControl:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                {maxZoom:19}).addTo(riskMapInst);
+    riskMapInst=L.map('riskmap',{zoomControl:true,attributionControl:true});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                {maxZoom:19,className:'dark-tiles',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(riskMapInst);
     riskMapLayer=L.layerGroup().addTo(riskMapInst);
   }
   riskMapLayer.clearLayers();
