@@ -124,8 +124,9 @@ def main():
             "in_sample_note": (
                 "The model was trained on these same regions, so this map shows what the "
                 "model believes about places it has seen. It is an illustration, not a "
-                "measure of accuracy. Out-of-sample evidence: leave-one-region-out "
-                "(+11.0 % from analogs) and the 2021 holdout (ROC-AUC 0.90)."),
+                "measure of accuracy. Out-of-sample evidence: ROC-AUC 0.79 on the 2021 "
+                "holdout, and no significant gain from analog features under "
+                "leave-one-region-out cross-validation."),
             "reading": (
                 "Each square is 1 km. Its shade is the probability that ANY tree-cover "
                 "pixel inside it is lost within the horizon -- not how much forest is "
